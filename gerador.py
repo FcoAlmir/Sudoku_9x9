@@ -1,6 +1,6 @@
 import sys
 
-
+CLAUSULAS_BASE = 11745
 TAMANHO = 9
 
 
@@ -230,7 +230,37 @@ def gerar_clausulas_pistas(tabuleiro):
                 clausulas.append([variavel])
 
     return clausulas
-    
+
+
+def gerar_todas_clausulas(tabuleiro):
+    clausulas = []
+
+    clausulas.extend(
+        gerar_clausulas_celula_ao_menos_um()
+    )
+
+    clausulas.extend(
+        gerar_clausulas_celula_no_maximo_um()
+    )
+
+    clausulas.extend(
+        gerar_clausulas_linhas()
+    )
+
+    clausulas.extend(
+        gerar_clausulas_colunas()
+    )
+
+    clausulas.extend(
+        gerar_clausulas_blocos()
+    )
+
+    clausulas.extend(
+        gerar_clausulas_pistas(tabuleiro)
+    )
+
+    return clausulas
+
 
 def main():
     if len(sys.argv) != 2:
@@ -259,33 +289,22 @@ def main():
         file=sys.stderr,
     )
 
-    clausulas = []
+    clausulas = gerar_todas_clausulas(tabuleiro)
 
-    clausulas.extend(
-        gerar_clausulas_celula_ao_menos_um()
+    quantidade_esperada = (
+        CLAUSULAS_BASE + quantidade_pistas
     )
 
-    clausulas.extend(
-        gerar_clausulas_celula_no_maximo_um()
-    )
-
-    clausulas.extend(
-        gerar_clausulas_linhas()
-    )
-
-    clausulas.extend(
-        gerar_clausulas_colunas()
-    )
-
-    clausulas.extend(
-        gerar_clausulas_blocos()
-    )
-
-    clausulas.extend(
-        gerar_clausulas_pistas(tabuleiro)
-    )
+    if len(clausulas) != quantidade_esperada:
+        print(
+            "Erro: a quantidade de cláusulas geradas "
+            "não corresponde à quantidade esperada.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
     imprimir_dimacs(clausulas)
+
 
 
 if __name__ == "__main__":

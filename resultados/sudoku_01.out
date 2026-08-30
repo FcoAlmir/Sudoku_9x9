@@ -11,10 +11,10 @@ c Sat Aug 29 20:35:38 -03 2026 Linux almir-Inspiron 7.0.0-29-generic x86_64
 c 
 c --- [ parsing input ] ------------------------------------------------------
 c 
-c reading DIMACS file from 'Resultados/sudoku_01.cnf'
-c opening file to read 'Resultados/sudoku_01.cnf'
+c reading DIMACS file from 'resultados/sudoku_01.cnf'
+c opening file to read 'resultados/sudoku_01.cnf'
 c found 'p cnf 729 11772' header
-c parsed 11772 clauses in 0.01 seconds process time
+c parsed 11772 clauses in 0.00 seconds process time
 c 
 c --- [ options ] ------------------------------------------------------------
 c 
@@ -28,15 +28,15 @@ c  seconds  reduction conflicts       size tier2      variables
 c         MB    restarts   redundant    glue  trail       remaining
 c          level     rate       size/glu tier1  irredundant
 c 
-c *  0.01  5  0 0   0  0    0    0 0.0 0 0 2 6  0% 11745 178 24%
-c )  0.01  6  0 0   0  0    0    0 0.0 0 0 2 6  0% 11745 178 24%
-c {  0.01  6  0 0   0  0    0    0 0.0 0 0 2 6  0% 11745 178 24%
-c i  0.01  6  1 0   0  2    1    0 0.0 1 0 2 6 83% 11745 155 21%
-c i  0.01  6  4 0   0  3    3    1 2.0 2 1 2 6 88% 11745 154 21%
-c i  0.01  6  4 0   0  2    7    2 1.9 2 1 2 6 89% 11745 153 21%
-c i  0.01  6  3 0   0  1   10    4 2.0 2 1 2 6 89% 11745 152 21%
-c }  0.01  6  3 0   0  1   12    5 1.9 2 1 2 6 90% 11745 152 21%
-c 1  0.01  6  3 0   0  1   12    5 1.9 2 1 2 6 90% 11745 152 21%
+c *  0.00  5  0 0   0  0    0    0 0.0 0 0 2 6  0% 11745 178 24%
+c )  0.00  6  0 0   0  0    0    0 0.0 0 0 2 6  0% 11745 178 24%
+c {  0.00  6  0 0   0  0    0    0 0.0 0 0 2 6  0% 11745 178 24%
+c i  0.00  6  1 0   0  2    1    0 0.0 1 0 2 6 83% 11745 155 21%
+c i  0.00  6  4 0   0  3    3    1 2.0 2 1 2 6 88% 11745 154 21%
+c i  0.00  6  4 0   0  2    7    2 1.9 2 1 2 6 89% 11745 153 21%
+c i  0.00  6  3 0   0  1   10    4 2.0 2 1 2 6 89% 11745 152 21%
+c }  0.00  6  3 0   0  1   12    5 1.9 2 1 2 6 90% 11745 152 21%
+c 1  0.00  6  3 0   0  1   12    5 1.9 2 1 2 6 90% 11745 152 21%
 c 
 c --- [ result ] -------------------------------------------------------------
 c 
@@ -94,13 +94,13 @@ c
 c process time taken by individual solving procedures
 c (percentage relative to process time for solving)
 c 
-c         0.01  967.72% parse
-c         0.00   72.63% search
-c         0.00   47.54% unstable
-c         0.00   21.23% lucky
+c         0.00  469.54% parse
+c         0.00   80.46% search
+c         0.00   60.06% unstable
+c         0.00   18.10% lucky
 c         0.00    0.00% simplify
 c   =================================
-c         0.00    8.85% solve
+c         0.00   16.35% solve
 c 
 c last line shows process time for solving
 c (percentage relative to total process time)
@@ -108,8 +108,8 @@ c
 c --- [ statistics ] ---------------------------------------------------------
 c 
 c chronological:                 5        41.67 %  of conflicts
-c conflicts:                    12     21052.63    per second
-c decisions:                    17     29824.56    per second
+c conflicts:                    12     34482.76    per second
+c decisions:                    17     48850.57    per second
 c fixed:                       577        79.15 %  of all variables
 c learned:                      12       100.00 %  per conflict
 c learned_lits:                 41       100.00 %  learned literals
@@ -117,7 +117,7 @@ c minimized:                     0         0.00 %  learned literals
 c shrunken:                     16        39.02 %  learned literals
 c minishrunken:                  0         0.00 %  learned literals
 c otfs:                          0         0.00 %  of conflict
-c propagations:               1395         2.45 M  per second
+c propagations:               1395         4.01 M  per second
 c subsumed:                      3         0.03 %  of all clauses
 c ticks:                      5189         3.72    propagation
 c 
@@ -137,9 +137,9 @@ c
 c 
 c --- [ resources ] ----------------------------------------------------------
 c 
-c total process time since initialization:         0.01    seconds
-c total real time since initialization:            0.01    seconds
-c maximum resident set size of process:            6.09    MB
+c total process time since initialization:         0.00    seconds
+c total real time since initialization:            0.00    seconds
+c maximum resident set size of process:            5.55    MB
 c 
 c --- [ shutting down ] ------------------------------------------------------
 c 
