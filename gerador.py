@@ -263,14 +263,31 @@ def gerar_todas_clausulas(tabuleiro):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3:
         print(
-            "Uso: python3 gerador.py caminho_da_instancia",
+            "Uso: python3 gerador.py "
+            "tamanho caminho_da_instancia",
             file=sys.stderr,
         )
         sys.exit(1)
 
-    caminho = sys.argv[1]
+    try:
+        tamanho = int(sys.argv[1])
+    except ValueError:
+        print(
+            "Erro: o tamanho deve ser um número inteiro.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    if tamanho != TAMANHO:
+        print(
+            "Erro: este gerador aceita apenas Sudoku 9x9.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    caminho = sys.argv[2]
 
     try:
         tabuleiro = ler_tabuleiro(caminho)
